@@ -84,11 +84,9 @@ export const Projects: React.FC = () => {
                     <IconBrandGithub className="w-4 h-4" />
                   </a>
                   <a
-                    href="https://github.com/thanushgadde01"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href="#contact"
                     className="text-[#8A8F98] hover:text-[#EDEDED] transition-colors"
-                    aria-label="Live System Demo"
+                    aria-label="Discuss this project"
                   >
                     <ArrowUpRight className="w-4 h-4" />
                   </a>

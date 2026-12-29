@@ -7,19 +7,13 @@ import Projects from "@/components/Projects"
 import TechStack from "@/components/TechStack"
 import AIFocus from "@/components/AIFocus"
 import Contact from "@/components/Contact"
-import AeroShards from "@/components/reactbits/AeroShards"
 
 export function App() {
   return (
     <div className="relative min-h-screen bg-black text-[#EDEDED] selection:bg-neutral-800 selection:text-white overflow-x-hidden">
-      {/* React Bits AeroShards WebGPU Dynamic Ambient Layer */}
-      <div className="fixed inset-0 pointer-events-none z-0 opacity-40">
-        <AeroShards
-          shardColor="#1f242e"
-          accentColor="#151c1c"
-          placement="full"
-          count={1000}
-        />
+      {/* Lightweight ambient background with no WebGPU dependency */}
+      <div className="fixed inset-0 pointer-events-none z-0 opacity-40" aria-hidden="true">
+        <div className="aero-fallback h-full w-full" />
       </div>
 
       {/* Top Ambient Subtle Glow */}

@@ -14,8 +14,6 @@ import {
 } from "lucide-react"
 import {
   IconBrandGithub,
-  IconBrandLinkedin,
-  IconBrandX,
 } from "@tabler/icons-react"
 
 const CURRENT_YEAR = new Date().getFullYear()
@@ -24,7 +22,7 @@ export const Contact: React.FC = () => {
   const [copied, setCopied] = useState(false)
   const [message, setMessage] = useState("")
   const [name, setName] = useState("")
-  const [submitted, setSubmitted] = useState(false)
+  const [status, setStatus] = useState<"idle" | "success">("idle")
 
   const email = "thanushgadda@gmail.com"
 
@@ -34,10 +32,14 @@ export const Contact: React.FC = () => {
     setTimeout(() => setCopied(false), 2000)
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     if (!message.trim()) return
-    setSubmitted(true)
+
+    const subject = encodeURIComponent(`Portfolio inquiry from ${name.trim() || "a visitor"}`)
+    const body = encodeURIComponent(`${message.trim()}\n\nSent from the portfolio contact form.`)
+    window.location.href = `mailto:${email}?subject=${subject}&body=${body}`
+    setStatus("success")
   }
 
   return (
@@ -69,21 +71,21 @@ export const Contact: React.FC = () => {
             </p>
           </CardHeader>
 
-          {submitted ? (
+          {status === "success" ? (
             <div className="rounded-xl border border-neutral-800 bg-neutral-950 p-6 text-center space-y-2">
               <div className="inline-flex p-2 rounded-full bg-neutral-900 border border-neutral-700 text-white mb-1">
                 <Check className="w-5 h-5 text-emerald-400" />
               </div>
-              <h4 className="text-sm font-semibold text-white">Message Ready!</h4>
+              <h4 className="text-sm font-semibold text-white">Email Draft Ready</h4>
               <p className="text-xs text-[#8A8F98]">
-                Thank you, {name || "there"}. You can also email me directly at{" "}
+                Thank you, {name || "there"}. Your email app should open with the message addressed to{" "}
                 <span className="text-[#EDEDED] font-mono">{email}</span>.
               </p>
               <Button
                 variant="outline"
                 size="sm"
                 onClick={() => {
-                  setSubmitted(false)
+                  setStatus("idle")
                   setMessage("")
                 }}
                 className="mt-3 text-xs"
@@ -94,10 +96,12 @@ export const Contact: React.FC = () => {
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-xs font-medium text-[#8A8F98] mb-1.5">
+                <label htmlFor="contact-name" className="block text-xs font-medium text-[#8A8F98] mb-1.5">
                   Your Name / Organization
                 </label>
                 <input
+                  id="contact-name"
+                  name="name"
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
@@ -107,10 +111,12 @@ export const Contact: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-[#8A8F98] mb-1.5">
+                <label htmlFor="contact-message" className="block text-xs font-medium text-[#8A8F98] mb-1.5">
                   Message
                 </label>
                 <Textarea
+                  id="contact-message"
+                  name="message"
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Tell me about your project, idea, or role..."
@@ -120,7 +126,7 @@ export const Contact: React.FC = () => {
 
               <Button type="submit" className="w-full">
                 <Send className="w-4 h-4 mr-2" />
-                <span>Submit Inquiry</span>
+                <span>Open Email Draft</span>
               </Button>
             </form>
           )}
@@ -198,31 +204,6 @@ export const Contact: React.FC = () => {
                 <ArrowUpRight className="w-3.5 h-3.5 text-[#8A8F98] group-hover:text-white transition-colors" />
               </a>
 
-              <a
-                href="https://www.linkedin.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between p-3 rounded-xl border border-neutral-900 bg-neutral-950 hover:border-neutral-700 hover:bg-neutral-900 transition-all group"
-              >
-                <div className="flex items-center gap-2">
-                  <IconBrandLinkedin className="w-4 h-4 text-[#8A8F98] group-hover:text-[#EDEDED]" />
-                  <span className="text-xs font-medium text-[#EDEDED]">LinkedIn</span>
-                </div>
-                <ArrowUpRight className="w-3.5 h-3.5 text-[#8A8F98] group-hover:text-white transition-colors" />
-              </a>
-
-              <a
-                href="https://x.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-between p-3 rounded-xl border border-neutral-900 bg-neutral-950 hover:border-neutral-700 hover:bg-neutral-900 transition-all group"
-              >
-                <div className="flex items-center gap-2">
-                  <IconBrandX className="w-4 h-4 text-[#8A8F98] group-hover:text-[#EDEDED]" />
-                  <span className="text-xs font-medium text-[#EDEDED]">X / Twitter</span>
-                </div>
-                <ArrowUpRight className="w-3.5 h-3.5 text-[#8A8F98] group-hover:text-white transition-colors" />
-              </a>
             </div>
           </Card>
         </div>

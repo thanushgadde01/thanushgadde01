@@ -5,7 +5,6 @@ import {
   useId,
   useRef,
   useState,
-  type CSSProperties,
   type HTMLAttributes,
 } from "react";
 import { cn } from "@/lib/utils";
@@ -52,12 +51,11 @@ export function LiquidGlass({
   const [filter, setFilter] = useState<{ id: string; svg: string } | null>(
     null,
   );
-  const [mode, setMode] = useState<"pending" | "simple" | "opaque">("pending");
-
-  useEffect(() => {
-    if (prefersReducedTransparency()) setMode("opaque");
-    else if (isSafariLike() || !supportsUrlBackdropFilter()) setMode("simple");
-  }, []);
+  const [mode] = useState<"pending" | "simple" | "opaque">(() => {
+    if (prefersReducedTransparency()) return "opaque";
+    if (isSafariLike() || !supportsUrlBackdropFilter()) return "simple";
+    return "pending";
+  });
 
   useEffect(() => {
     const el = rootRef.current;

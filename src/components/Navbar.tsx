@@ -10,7 +10,6 @@ import {
   IconSparkles,
   IconMail,
   IconBrandGithub,
-  IconBrandLinkedin,
 } from "@tabler/icons-react"
 import { ArrowUpRight } from "lucide-react"
 
@@ -50,11 +49,6 @@ export const Navbar: React.FC = () => {
       title: "GitHub",
       icon: <IconBrandGithub className="h-full w-full" />,
       href: "https://github.com/thanushgadde01",
-    },
-    {
-      title: "LinkedIn",
-      icon: <IconBrandLinkedin className="h-full w-full" />,
-      href: "https://www.linkedin.com/",
     },
   ]
 

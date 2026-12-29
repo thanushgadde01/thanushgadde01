@@ -1,7 +1,7 @@
 // @ts-nocheck
 'use client';
 
-import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { SplitText } from 'gsap/SplitText';
 import { ScrambleTextPlugin } from 'gsap/ScrambleTextPlugin';
@@ -58,10 +58,16 @@ export const ScrambledText: React.FC<ScrambledTextProps> = ({
   const rootRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLParagraphElement>(null);
   const resetRef = useRef(() => {});
-  const settings = { radius, duration, speed, scrambleChars, scrambleColor, effect, strength, trail, clickBurst };
+  const settings = useMemo(
+    () => ({ radius, duration, speed, scrambleChars, scrambleColor, effect, strength, trail, clickBurst }),
+    [radius, duration, speed, scrambleChars, scrambleColor, effect, strength, trail, clickBurst]
+  );
   const settingsRef = useRef(settings);
-  settingsRef.current = settings;
   const textKey = typeof children === 'string' ? children : undefined;
+
+  useEffect(() => {
+    settingsRef.current = settings;
+  }, [settings]);
 
   const [fontsReady, setFontsReady] = useState(
     () => typeof document === 'undefined' || !document.fonts || document.fonts.status === 'loaded'

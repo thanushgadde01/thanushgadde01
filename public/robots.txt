@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://thanushgadde01.github.io/thanushgadde01/sitemap.xml

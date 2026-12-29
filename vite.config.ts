@@ -14,5 +14,6 @@ export default defineConfig({
       '@': path.resolve(import.meta.dirname, './src'),
     },
   },
-  base: '/thanushgadde01/',
+  // GitHub Pages supplies VITE_BASE_PATH; root-hosted deployments use '/'.
+  base: process.env.VITE_BASE_PATH || '/',
 })
